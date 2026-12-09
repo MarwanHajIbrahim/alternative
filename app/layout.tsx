@@ -6,11 +6,12 @@ import { siteUrl } from "./site-url";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Living Smart | Inteligentny dom przyszłości",
+    default: "Living Smart | Dom w dobrym świetle",
     template: "%s | Living Smart"
   },
   description:
     "Projektujemy i wdrażamy systemy Smart Home, automatykę budynkową, KNX, Loxone, Control4, monitoring, alarmy, rolety, audio multiroom i zarządzanie energią.",
+  icons: { icon: new URL("images/bulb.svg", siteUrl).href },
   keywords: [
     "smart home",
     "automatyka budynkowa",
@@ -23,16 +24,16 @@ export const metadata: Metadata = {
     "Living Smart"
   ],
   openGraph: {
-    title: "Living Smart | Inteligentny dom przyszłości",
+    title: "Living Smart | Dom w dobrym świetle",
     description:
       "Nowoczesne systemy Smart Home dla domów, apartamentów i biur.",
     url: siteUrl,
     siteName: "Living Smart",
     images: [
       {
-        url: new URL("images/hero-smart-home.png", siteUrl),
-        width: 1600,
-        height: 900,
+        url: new URL("images/salon.webp", siteUrl),
+        width: 1536,
+        height: 1024,
         alt: "Luksusowe inteligentne wnętrze z automatyką Living Smart"
       }
     ],
@@ -49,8 +50,8 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0B0B0D",
-  colorScheme: "dark",
+  themeColor: "#F3EEE5",
+  colorScheme: "light",
   width: "device-width",
   initialScale: 1
 };

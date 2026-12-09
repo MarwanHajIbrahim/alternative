@@ -40,7 +40,7 @@ if ($honeypot !== '') {
 
 $systems = safe_line(isset($_POST['systems']) ? $_POST['systems'] : '');
 $wiringType = safe_line(isset($_POST['wiringType']) ? $_POST['wiringType'] : '');
-$estimatedPrice = safe_line(isset($_POST['estimatedPrice']) ? $_POST['estimatedPrice'] : '00000 PLN netto + VAT');
+$estimatedPrice = safe_line(isset($_POST['estimatedPrice']) ? $_POST['estimatedPrice'] : 'Wycena indywidualna');
 $roomCount = safe_line(isset($_POST['roomCount']) ? $_POST['roomCount'] : '');
 $corridorCount = safe_line(isset($_POST['corridorCount']) ? $_POST['corridorCount'] : '');
 $bathroomCount = safe_line(isset($_POST['bathroomCount']) ? $_POST['bathroomCount'] : '');
@@ -148,7 +148,7 @@ if (count($technicalNotes) > 0) {
 }
 
 $summaryLines = array_merge(array(
-    'Wstępna kwota: ' . $estimatedPrice,
+    'Sposób wyceny: ' . $estimatedPrice,
     'Zakres systemu: ' . $systems,
     'Rodzaj okablowania: ' . $wiringType,
     '',

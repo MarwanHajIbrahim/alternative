@@ -1,62 +1,37 @@
-import { Zap } from "lucide-react";
-
 type SiteLogoProps = {
   href?: string;
   className?: string;
   tone?: "dark" | "light";
 };
 
-export function SiteLogo({ href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`, className = "", tone = "dark" }: SiteLogoProps) {
-  const textClass = tone === "light" ? "text-graphite" : "text-white";
-  const subTextClass = tone === "light" ? "text-graphite/60" : "text-white/[0.52]";
-  const frameClass =
-    tone === "light"
-      ? "border-graphite/15 bg-graphite/[0.04]"
-      : "border-white/[0.16] bg-white/[0.05]";
-  const markClass = tone === "light" ? "text-graphite" : "text-white";
+export function SiteLogo({
+  href = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`,
+  className = "",
+  tone = "light"
+}: SiteLogoProps) {
+  const onDark = tone === "dark";
 
   return (
     <a
       href={href}
-      className={`group flex items-center gap-3 ${className}`}
-      aria-label="Living Smart"
+      aria-label="Living Smart — strona główna"
+      className={`inline-flex shrink-0 items-center gap-2 whitespace-nowrap ${className}`}
+      style={{ color: onDark ? "#F7F1E6" : "#30382E", textDecoration: "none" }}
     >
-      <span
-        className={`relative grid size-11 place-items-center overflow-hidden rounded-[10px] border shadow-glow ${frameClass}`}
-      >
-        <span className="absolute inset-0 bg-[radial-gradient(circle_at_30%_15%,rgba(39,215,255,0.45),transparent_34%),linear-gradient(145deg,rgba(255,255,255,0.15),rgba(255,255,255,0.02))]" />
-        <svg
-          className={`relative size-7 ${markClass}`}
-          viewBox="0 0 32 32"
-          aria-hidden="true"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M7 16.3 16 8l9 8.3v8.2a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 7 24.5v-8.2Z"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinejoin="round"
-          />
-          <path
-            d="M11.2 20.5h4.2m1.2 0h4.2M16 15v11"
-            stroke="currentColor"
-            strokeWidth="1.45"
-            strokeLinecap="round"
-          />
-          <circle cx="11.2" cy="20.5" r="1.7" fill="#27D7FF" />
-          <circle cx="20.8" cy="20.5" r="1.7" fill="#397CFF" />
-          <circle cx="16" cy="15" r="1.7" fill="#27D7FF" />
-        </svg>
-        <Zap className="absolute right-1.5 top-1.5 size-3.5 text-cyanGlow" strokeWidth={2} />
-      </span>
-      <span className="flex flex-col leading-none">
-        <span className={`text-base font-semibold tracking-[0.01em] ${textClass}`}>
-          living-smart
-        </span>
-        <span className={`mt-1 text-[10px] uppercase ${subTextClass}`}>
-          inteligentne instalacje
-        </span>
+      <svg width="35" height="43" viewBox="0 0 36 44" fill="none" aria-hidden="true">
+        <g stroke="currentColor" strokeWidth="1.7" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M12.3 32.5v-2.7c0-3.1-1.6-5.3-3.8-7.8a12.1 12.1 0 1 1 19 0c-2.2 2.5-3.8 4.7-3.8 7.8v2.7H12.3Z" />
+          <path d="M12.8 36h10.4m-8.6 3.4h6.8" />
+        </g>
+        <g stroke={onDark ? "#E3B58B" : "#985F3B"} strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+          <path d="M16.1 32v-8l-3.5-3.5v-3.2m7.3 14.7V21.8l3.5-3.5v-3.1" />
+          <circle cx="12.6" cy="15.7" r="1.5" />
+          <circle cx="23.4" cy="13.7" r="1.5" />
+        </g>
+      </svg>
+      <span className="text-[1.42rem] leading-none tracking-[-0.06em]">
+        <span className="font-semibold">Living</span>{" "}
+        <span className="font-normal">Smart</span>
       </span>
     </a>
   );

@@ -68,7 +68,7 @@ type ContactValues = {
   estimateConsent: boolean;
 };
 
-const temporaryQuote = "00000 PLN netto + VAT";
+const pricingNote = "Wycena indywidualna";
 const wiringOptions = [
   "Nowe okablowanie dostosowane do systemu",
   "Tradycyjne z urządzeniami dopuszkowymi"
@@ -386,7 +386,7 @@ export default function EstimateWizard() {
   const [status, setStatus] = useState<"idle" | "sending" | "success" | "error">(
     "idle"
   );
-  const [quoteResult, setQuoteResult] = useState<"success" | "error" | null>(
+  const [quoteResult, setQuoteResult] = useState<"success" | "error" | "draft" | null>(
     null
   );
 
@@ -666,7 +666,12 @@ export default function EstimateWizard() {
 
     const payload = new FormData(event.currentTarget);
     payload.set("systems", selectedLabels.join(", "));
-    payload.set("estimatedPrice", temporaryQuote);
+    payload.set("estimatedPrice", pricingNote);
+
+    if (window.location.hostname.endsWith(".github.io")) {
+      setQuoteResult("draft");
+      return;
+    }
 
     setQuoteResult(null);
     setStatus("sending");
@@ -678,7 +683,7 @@ export default function EstimateWizard() {
       });
       const result = await response.json().catch(() => null);
 
-      if (!response.ok || result?.ok === false) {
+      if (!response.ok || result?.ok !== true) {
         throw new Error("Estimate submission failed");
       }
 
@@ -1032,7 +1037,7 @@ export default function EstimateWizard() {
     >
       <input type="hidden" name="systems" value={selectedLabels.join(", ")} />
       <input type="hidden" name="wiringType" value={details.wiringType ?? ""} />
-      <input type="hidden" name="estimatedPrice" value={temporaryQuote} />
+      <input type="hidden" name="estimatedPrice" value={pricingNote} />
       {activeDetailEntries.map(([key, value]) => (
         <input key={key} type="hidden" name={key} value={value} />
       ))}
@@ -1052,7 +1057,7 @@ export default function EstimateWizard() {
       <div className="mb-8 flex items-center justify-between gap-4">
         <div>
           <p className="eyebrow">{pageCopy.eyebrow}</p>
-          <h1 className="wizard-title">{pageCopy.title}</h1>
+          <h2 className="wizard-title">{pageCopy.title}</h2>
           <p className="mt-4 max-w-2xl text-sm leading-7 text-white/[0.68]">
             {pageCopy.copy}
           </p>
@@ -1280,10 +1285,7 @@ export default function EstimateWizard() {
                 />
                 <span>
                   Wyrażam zgodę na przesłanie informacji do Living Smart w celu
-                  analizy automatycznej wyceny przedstawionej w formularzu oraz
-                  jej doprecyzowania zgodnie z moimi preferencjami. Przyjmuję do
-                  wiadomości, że podsumowanie wypełnionego formularza zostanie
-                  przesłane również na podany przeze mnie adres e-mail.
+                  przygotowania indywidualnej wyceny dla wybranego zakresu instalacji.
                 </span>
               </label>
             </div>
@@ -1318,7 +1320,7 @@ export default function EstimateWizard() {
             className="premium-button premium-button-lg"
             disabled={status === "sending"}
           >
-            {status === "sending" ? "Sprawdzanie..." : "Sprawdź wycenę"}
+            {status === "sending" ? "Przygotowywanie…" : "Zatwierdź zakres"}
             <Send className="size-5" />
           </button>
         )}
@@ -1332,7 +1334,14 @@ export default function EstimateWizard() {
           className="quote-card mt-7"
           role="status"
         >
-          {quoteResult === "success" ? (
+          {quoteResult === "draft" ? (
+            <div className="quote-status">
+              <Mail size={20} aria-hidden="true" />
+              <div>Zakres jest gotowy. Wyślij go do nas ze swojej skrzynki.
+                <a className="quote-email" href={`mailto:info@living-smart.pl?subject=Zapytanie%20o%20wycen%C4%99&body=${encodeURIComponent([selectedLabels.join(", "), ...quoteSummaryDetails.map(({ label, value }) => `${label}: ${value}`), contact.name, contact.city, contact.phone, contact.email].join("\n"))}`}>Otwórz wiadomość e-mail ↗</a>
+              </div>
+            </div>
+          ) : quoteResult === "success" ? (
             <div className="quote-status quote-status-success">
               <Check className="size-5" />
               <span>
@@ -1350,12 +1359,10 @@ export default function EstimateWizard() {
             </div>
           )}
 
-          <p className="eyebrow">Wstępna kwota</p>
-          <strong>{temporaryQuote}</strong>
+          <p className="eyebrow">Zapytanie o ofertę</p>
+          <strong>{pricingNote}</strong>
           <p>
-            23% VAT lub 8% VAT gdy prace dotyczą budynków lub lokali
-            mieszkalnych objętych społecznym programem mieszkaniowym, takich jak
-            domy do 300 m² i mieszkania do 150 m².
+            Przygotujemy ofertę na podstawie poniższych parametrów i planu instalacji.
           </p>
 
           <div className="quote-summary">
