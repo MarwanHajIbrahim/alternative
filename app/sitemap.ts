@@ -17,6 +17,8 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: "monthly",
       priority: 0.8
     },
+    { url: new URL("serwis/", siteUrl).href },
+    { url: new URL("dla-architektow/", siteUrl).href },
     {
       url: new URL("wycena/", siteUrl).href,
       lastModified: new Date("2026-08-22"),

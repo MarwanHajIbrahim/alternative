@@ -1,0 +1,36 @@
+.ed-band { padding-block: clamp(42px, 6vw, 94px); }
+.ed-split { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); align-items: center; gap: clamp(30px, 6vw, 94px); }
+.ed-page :is(h1,h2) { color: var(--ink); font-family: Georgia, "Times New Roman", serif; font-weight: 400; line-height: 1.04; letter-spacing: -.055em; text-wrap: balance; }
+.ed-page h1 { font-size: clamp(44px, 5.2vw, 82px); }
+.ed-page h2 { font-size: clamp(32px, 3.5vw, 56px); }
+.ed-page :is(h1,h2) em { color: var(--bronze); }
+.ed-page .studio-kicker { margin-bottom: 17px; }
+.ed-copy > p:not(.studio-kicker), .ed-text p, .ed-milestones article > p:not(.ed-label), .ed-agenda dd, .ed-closing p { max-width: 60ch; color: #555c50; font-size: clamp(15px, 1.1vw, 17px); line-height: 1.67; text-wrap: pretty; }
+.ed-copy > p:not(.studio-kicker), .ed-closing p { margin-top: 20px; }
+.ed-copy > a { margin-top: 23px; }
+.ed-text p + p { margin-top: 14px; }
+.ed-tint { background: #faf7f0; border-block: 1px solid var(--fine); }
+.ed-milestones { border-block: 1px solid var(--fine); }
+.ed-milestones article, .ed-agenda div { padding-block: 20px; }
+.ed-milestones article + article { border-top: 1px solid var(--fine); }
+.ed-milestones h2 { font-size: clamp(25px, 2.2vw, 36px); margin-block: 7px 10px; }
+.ed-label { color: var(--bronze); font-size: 13px; font-weight: 650; }
+.ed-photo { display: block; width: 100%; height: auto; border-radius: 12px; }
+.ed-materials .ed-copy { grid-column: 2; grid-row: 1; }
+.ed-materials figure { grid-column: 1; grid-row: 1; }
+.ed-materials figcaption { margin-top: 9px; color: #565c51; font-size: 13px; line-height: 1.5; }
+.ed-workshop { background: #333c32; color: #fcf7ed; }
+.ed-workshop h2, .ed-workshop dt { color: #fcf7ed; }
+.ed-workshop h2 em, .ed-workshop .studio-kicker { color: #e6c39b; }
+.ed-workshop .ed-copy > p:not(.studio-kicker), .ed-workshop .ed-agenda dd { color: #e2e4d8; }
+.ed-agenda div { border-top: 1px solid #68705f; }
+.ed-agenda div:last-child { border-bottom: 1px solid #68705f; }
+.ed-agenda dt { font: 400 clamp(23px, 2vw, 30px)/1.2 Georgia, serif; margin-bottom: 7px; }
+.ed-workshop .studio-primary { background: #f3eadc; color: #30382e; }
+.ed-closing { max-width: 940px; text-align: center; }
+.ed-closing p { margin-inline: auto; }
+@media (max-width: 760px) {
+  .ed-split { grid-template-columns: minmax(0, 1fr); gap: 26px; }
+  .ed-materials .ed-copy, .ed-materials figure { grid-column: auto; grid-row: auto; }
+  .ed-photo { border-radius: 8px; }
+}
