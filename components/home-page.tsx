@@ -37,6 +37,7 @@ export default function HomePage() {
         </div>
       </header>
       <main id="tresc" tabIndex={-1}>
+        <h1 className="home-headline">Dom, w którym odpoczywasz <em>po swojemu.</em></h1>
         <HouseOverview/>
         <Solutions/>
         <SceneGallery/>

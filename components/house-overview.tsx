@@ -2,7 +2,7 @@
 
 import { useRef, useState, type CSSProperties } from "react";
 import {
-  BatteryCharging, Blinds, Droplets, Expand, Fan, KeyRound, LampCeiling, PlugZap,
+  BatteryCharging, Blinds, Droplets, Fan, KeyRound, LampCeiling, PlugZap,
   ShieldCheck, Snowflake, SolarPanel, ThermometerSun, Volume2, X, type LucideIcon
 } from "lucide-react";
 
@@ -34,7 +34,7 @@ const features: Feature[] = [
 
 export default function HouseOverview() {
   const [selected, setSelected] = useState<Feature | null>(null);
-  const opener = useRef<HTMLElement | null>(null);
+  const opener = useRef<HTMLButtonElement | null>(null);
 
   function closeDescription() {
     setSelected(null);
@@ -42,7 +42,7 @@ export default function HouseOverview() {
   }
 
   return (
-    <figure className="house-overview" onKeyDown={event => {
+    <figure className="house-overview" aria-label="Interaktywny przekrój domu" onKeyDown={event => {
       if (event.key === "Escape" && selected) {
         event.preventDefault();
         closeDescription();
@@ -53,6 +53,9 @@ export default function HouseOverview() {
           sizes="(max-width: 760px) calc(100vw - 24px), (min-width: 1540px) 1040px, 67.5vw"
           width={1672} height={941} fetchPriority="high"
           alt="Przekrój piętrowego domu z ogrodem, instalacjami we wnętrzu, panelami na dachu i samochodem przy ładowarce." />
+        {!selected && (
+          <p className="house-hint">Wybierz ikonę<span>, aby poznać jej funkcję</span></p>
+        )}
         <svg className="house-leaders" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
           {features.map(({name, at, mobile}) => <line key={name} x1={at[0]} y1={at[1]} x2={mobile[0]} y2={mobile[1]} vectorEffect="non-scaling-stroke" />)}
         </svg>
@@ -76,17 +79,6 @@ export default function HouseOverview() {
           <button type="button" aria-label="Zamknij opis" onClick={closeDescription}><X size={18}/></button>
         </div>
       </div>
-      <figcaption className="house-tools">
-        <label htmlFor="house-feature">Wybierz ikonę na domu lub funkcję z listy</label>
-        <select id="house-feature" value={selected?.name ?? ""} onChange={event => {
-          opener.current = event.currentTarget;
-          setSelected(features.find(feature => feature.name === event.target.value) ?? null);
-        }}>
-          <option value="">Wybierz funkcję</option>
-          {features.map(feature => <option key={feature.name} value={feature.name}>{feature.name}</option>)}
-        </select>
-        <a href={imagePath + ".webp"}><Expand size={16} aria-hidden="true"/>Pełny rozmiar</a>
-      </figcaption>
     </figure>
   );
 }

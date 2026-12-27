@@ -29,13 +29,17 @@ function Keypad(){
   </div>
 }
 function Row({id,tag,title,children,visual}:{id:string;tag:string;title:string;children:ReactNode;visual:ReactNode}){
- return <section id={id} className="sg-row"><div className="studio-width sg-grid"><div className="sg-copy"><p className="studio-kicker"><span/>{tag}</p><h2>{title}</h2><p>{children}</p></div><div className="sg-visual">{visual}</div></div></section>
+ return <section id={id} className="sg-row"><div className="studio-width sg-grid"><div className="sg-copy"><p className="studio-kicker"><span/>{tag}</p><h2>{title}</h2><div className="sg-description">{children}</div></div><div className="sg-visual">{visual}</div></div></section>
 }
 export default function SceneGallery(){
  return <div className="scene-gallery" id="sceny">
  <Row id="klawiatura" tag="Sterowanie scenami" title="Cztery klawisze, cztery nastroje." visual={<Keypad/>}>Wybierz grawer na brązowej klawiaturze. O zachodzie żyrandol przygasa, a ciepłe światło przejmują gzyms i lampa przy fotelu.</Row>
  <Row id="termostat" tag="Sterowanie ogrzewaniem" title="Ciepło w swoim tempie." visual={<HeatCycle/>}>Zmień nastawę termostatu. Regulator bierze pod uwagę różnicę temperatur i jej utrzymywanie się w czasie. Na osi zobaczysz, przez jaką część dziesięciominutowego cyklu zawór otrzymuje sygnał grzania. Posadzka oddaje ciepło z opóźnieniem.</Row>
- <Row id="dobranoc" tag="Sterowanie głosem" title="Dom słyszy dobranoc." visual={<NightSuite/>}>Włącz mikrofon i powiedz „Siri, Goodnight!”. W sypialni i salonie gasną lampy, telewizor i klimatyzacja przechodzą w stan wyłączenia, a przy łóżku zaczyna grać spokojna muzyka.</Row>
- <Row id="kino" tag="Kino domowe · Dolby Atmos" title="W samym środku dźwięku." visual={<CinemaRoom/>}>Odkryj salę dla sześciu osób. Wybierz element modelu lub przejdź do rzutu z góry i sprawdź, jak dziewięć kanałów wokół widza, cztery subwoofery i sześć kanałów nad głową otaczają główny fotel.</Row>
+ <Row id="dobranoc" tag="Sterowanie głosem" title="Dom śpi razem z Tobą" visual={<NightSuite/>}>Wystarczy powiedzieć „Siri, Goodnight!”. W sypialni i salonie gasną lampy, a telewizor i klimatyzacja się wyłączają. Rolety opadają, zasłony się zasuwają, a z głośnika przy łóżku płyną kojące dźwięki.</Row>
+ <Row id="kino" tag="Kino domowe · Dolby Atmos" title="W samym środku dźwięku." visual={<CinemaRoom/>}>
+   <p>Projektujemy kina domowe Dolby Atmos zintegrowane z automatyką domu. Rozmieszczenie głośników i adaptację akustyczną dobieramy do kształtu i wymiarów sali.</p>
+   <p>Do obsługi kina wystarczy jeden pilot. Sprzęt możesz też włączyć i wyłączyć z przycisku na ścianie. Scena „Seans” uruchamia amplituner i projektor, wybiera w amplitunerze wejście Apple TV i przyciemnia światła do minimum.</p>
+   <p>Na ilustracji zobaczysz elementy przykładowego systemu 9.4.6. Liczbę głośników dobieramy do wielkości pomieszczenia i budżetu.</p>
+ </Row>
  </div>
 }

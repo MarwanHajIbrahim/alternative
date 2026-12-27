@@ -3,7 +3,7 @@
 import { useEffect, useState, type FormEvent } from "react";
 import {
   ArrowRight, ArrowUp, ArrowUpRight, AudioLines, Blinds, LampCeiling,
-  Mail, Phone, Plus, ShieldCheck, ThermometerSun, Workflow
+  Mail, Phone, ShieldCheck, ThermometerSun, Workflow
 } from "lucide-react";
 import { SiteLogo } from "@/components/site-logo";
 import "../app/home-sections.css";
@@ -13,12 +13,12 @@ const contactEndpoint = `${projectPath}/api/contact.php`;
 const estimatePath = `${projectPath}/wycena/`;
 
 const solutions = [
-  { title: "Oświetlenie", icon: LampCeiling, summary: "Sterowanie sceniczne.", detail: "Jednym przyciskiem przygaś żyrandol i rozświetl lampę przy fotelu. Zapisz osobne ustawienia do czytania, kolacji i wieczornego odpoczynku." },
-  { title: "Rolety", icon: Blinds, summary: "Sterowanie indywidualne i zbiorcze.", detail: "Opuść roletę w jednym oknie, osłoń nasłonecznioną stronę salonu lub zamknij wszystkie rolety przy wyjściu." },
-  { title: "Komfort", icon: ThermometerSun, summary: "Ogrzewanie, chłodzenie i wentylacja.", detail: "Ustaw temperaturę osobno w salonie i sypialni. Ogrzewanie i chłodzenie współpracują, a wentylacja dba o wymianę powietrza." },
-  { title: "Bezpieczeństwo", icon: ShieldCheck, summary: "Kontrola dostępu i system alarmowy.", detail: "Zdecyduj, kto może otworzyć drzwi lub bramę. Przy wyjściu sprawdź stan okien i uzbrój alarm." },
-  { title: "Dźwięk i multimedia", icon: AudioLines, summary: "Muzyka w wielu pokojach i nastrój na wieczór.", detail: "Multiroom pozwala słuchać tego samego utworu w kuchni i salonie. Scena kinowa jednym gestem przygotowuje ekran, oświetlenie i dźwięk." },
-  { title: "Automatyzacje w tle", icon: Workflow, summary: "Dom sam dba o Twój komfort.", detail: "Kiedy słońce nagrzewa salon, rolety same się opuszczają. Po zmroku czujnik ruchu włącza delikatne światło na drodze do łazienki." }
+  { title: "Oświetlenie", icon: LampCeiling, summary: "Sterowanie sceniczne." },
+  { title: "Rolety", icon: Blinds, summary: "Sterowanie indywidualne i zbiorcze." },
+  { title: "Komfort", icon: ThermometerSun, summary: "Ogrzewanie, chłodzenie i wentylacja." },
+  { title: "Bezpieczeństwo", icon: ShieldCheck, summary: "Kontrola dostępu i system alarmowy." },
+  { title: "Dźwięk i multimedia", icon: AudioLines, summary: "Muzyka w wielu pokojach i nastrój na wieczór." },
+  { title: "Automatyzacje w tle", icon: Workflow, summary: "Dom sam dba o Twój komfort." }
 ];
 
 const steps = [
@@ -33,22 +33,17 @@ export function Solutions() {
       <div className="ls-container">
         <p className="ls-kicker">Automatyka domowa</p>
         <div className="ls-section-head">
-          <h1 id="solutions-title">Rozwiązania <em>dla Twojego domu.</em></h1>
-          <p>Wybierz obszar i sprawdź, jak możesz sterować swoim domem.</p>
+          <h2 id="solutions-title">Rozwiązania <em>dla Twojego domu.</em></h2>
         </div>
-        <div className="ls-solutions-grid">
-          {solutions.map(({ title, icon: Icon, summary, detail }) => (
-            <details className="ls-solution" key={title}>
-              <summary>
-                <span className="ls-solution-icon"><Icon size={34} strokeWidth={1.35} aria-hidden="true" /></span>
-                <span className="ls-solution-name">{title}</span>
-                <span className="ls-solution-caption">{summary}</span>
-                <Plus className="ls-solution-plus" size={16} aria-hidden="true" />
-              </summary>
-              <p>{detail}</p>
-            </details>
+        <ul className="ls-solutions-grid">
+          {solutions.map(({ title, icon: Icon, summary }) => (
+            <li className="ls-solution" key={title}>
+              <Icon className="ls-solution-icon" size={34} strokeWidth={1.35} aria-hidden="true" />
+              <h3 className="ls-solution-name">{title}</h3>
+              <p className="ls-solution-caption">{summary}</p>
+            </li>
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );
