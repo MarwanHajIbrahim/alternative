@@ -31,10 +31,10 @@ export const metadata: Metadata = {
     siteName: "Living Smart",
     images: [
       {
-        url: new URL("images/salon-scenes.webp", siteUrl),
-        width: 1536,
-        height: 1024,
-        alt: "Luksusowe inteligentne wnętrze z automatyką Living Smart"
+        url: new URL("images/dom-przekroj.webp", siteUrl),
+        width: 1672,
+        height: 941,
+        alt: "Przekrój inteligentnego domu z fotowoltaiką, ogrodem i ładowarką samochodową"
       }
     ],
     locale: "pl_PL",

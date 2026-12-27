@@ -7,6 +7,7 @@ import SceneGallery from "./scene-gallery";
 import HomeSections, { Solutions } from "./home-sections";
 import "../app/studio.css";
 
+const houseImage = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/dom-przekroj`;
 const estimateHref = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/wycena/`;
 const navItems = [
   ["Rozwiązania", "#rozwiazania"], ["Proces", "#proces"],
@@ -36,6 +37,25 @@ export default function HomePage() {
         </div>
       </header>
       <main id="tresc" tabIndex={-1}>
+        <figure className="studio-width house-overview">
+          <a className="house-overview-image" href={houseImage + ".webp"} aria-label="Otwórz przekrój inteligentnego domu w pełnym rozmiarze">
+            <img
+              src={houseImage + ".webp"}
+              srcSet={`${houseImage}-840.webp 840w, ${houseImage}.webp 1672w`}
+              sizes="(min-width: 1540px) 1386px, (min-width: 440px) 90vw, calc(100vw - 44px)"
+              width={1672}
+              height={941}
+              fetchPriority="high"
+              alt="Przekrój piętrowego domu. Na dachu są panele słoneczne, pod posadzką salonu widać pętle grzewcze, a przy podjeździe samochód podłączony do ładowarki."
+            />
+          </a>
+          <figcaption className="house-overview-legend">
+            <div><strong>Wnętrza</strong><span>Oświetlenie, rolety i audio</span></div>
+            <div><strong>Klimat</strong><span>Ogrzewanie, chłodzenie i wentylacja</span></div>
+            <div><strong>Wejście i ogród</strong><span>Kontrola dostępu, system alarmowy i nawadnianie</span></div>
+            <div><strong>Energia</strong><span>Fotowoltaika, magazyn energii i ładowanie pojazdu</span></div>
+          </figcaption>
+        </figure>
         <Solutions/>
         <SceneGallery/>
         <HomeSections/>
