@@ -63,7 +63,7 @@ function HomeScenes() {
   const scene = scenes[selected];
 
   return (
-    <section id="sceny" className="ls-section ls-scenes">
+    <section id="przyklady-scen" className="ls-section ls-scenes">
       <div className="ls-container ls-scenes-layout">
         <div className="ls-intro">
           <p className="ls-kicker">Sceny domowe</p>

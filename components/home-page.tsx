@@ -4,6 +4,7 @@ import { useState } from "react";
 import { ArrowDownRight, ArrowUpRight, Menu, X } from "lucide-react";
 import { SiteLogo } from "./site-logo";
 import LightScene from "./light-scene";
+import SceneGallery from "./scene-gallery";
 import HomeSections from "./home-sections";
 import "../app/studio.css";
 
@@ -53,6 +54,7 @@ export default function HomePage() {
           </div>
           <LightScene/>
         </section>
+        <SceneGallery/>
         <HomeSections/>
       </main>
     </div>
