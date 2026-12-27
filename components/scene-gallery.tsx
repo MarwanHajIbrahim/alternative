@@ -1,8 +1,6 @@
 "use client";
 import {useState, type ReactNode} from "react";
 import NightSuite from "./night-suite";
-import HeatCycle from "./heat-cycle";
-import CinemaRoom from "./cinema-room";
 import "../app/gallery.css";
 
 const asset = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
@@ -34,12 +32,6 @@ function Row({id,tag,title,children,visual}:{id:string;tag:string;title:string;c
 export default function SceneGallery(){
  return <div className="scene-gallery" id="sceny">
  <Row id="klawiatura" tag="Sterowanie scenami" title="Cztery klawisze, cztery nastroje." visual={<Keypad/>}>Wybierz grawer na brązowej klawiaturze. O zachodzie żyrandol przygasa, a ciepłe światło przejmują gzyms i lampa przy fotelu.</Row>
- <Row id="termostat" tag="Sterowanie ogrzewaniem" title="Ciepło w swoim tempie." visual={<HeatCycle/>}>Zmień nastawę termostatu. Regulator bierze pod uwagę różnicę temperatur i jej utrzymywanie się w czasie. Na osi zobaczysz, przez jaką część dziesięciominutowego cyklu zawór otrzymuje sygnał grzania. Posadzka oddaje ciepło z opóźnieniem.</Row>
  <Row id="dobranoc" tag="Sterowanie głosem" title="Dom śpi razem z Tobą" visual={<NightSuite/>}>Wystarczy powiedzieć „Siri, Goodnight!”. W sypialni i salonie gasną lampy, a telewizor i klimatyzacja się wyłączają. Rolety opadają, zasłony się zasuwają, a z głośnika przy łóżku płyną kojące dźwięki.</Row>
- <Row id="kino" tag="Kino domowe · Dolby Atmos" title="W samym środku dźwięku." visual={<CinemaRoom/>}>
-   <p>Projektujemy kina domowe Dolby Atmos zintegrowane z automatyką domu. Rozmieszczenie głośników i adaptację akustyczną dobieramy do kształtu i wymiarów sali.</p>
-   <p>Do obsługi kina wystarczy jeden pilot. Sprzęt możesz też włączyć i wyłączyć z przycisku na ścianie. Scena „Seans” uruchamia amplituner i projektor, wybiera w amplitunerze wejście Apple TV i przyciemnia światła do minimum.</p>
-   <p>Na ilustracji zobaczysz elementy przykładowego systemu 9.4.6. Liczbę głośników dobieramy do wielkości pomieszczenia i budżetu.</p>
- </Row>
  </div>
 }

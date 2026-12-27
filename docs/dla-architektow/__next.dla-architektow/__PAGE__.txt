@@ -1,0 +1,7 @@
+1:"$Sreact.fragment"
+2:I[28517,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/10y0n-hd4wvaq.js"],"default"]
+3:I[97367,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]
+4:"$Sreact.suspense"
+:HL["/alternative/_next/static/chunks/0xp913t7o21f5.css","style"]
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"current":"dla-architektow/","children":["$","h1",null,{"className":"home-headline","children":"Dla Architektów"}]}],[["$","link","0",{"rel":"stylesheet","href":"/alternative/_next/static/chunks/0xp913t7o21f5.css","precedence":"next"}],["$","script","script-0",{"src":"/alternative/_next/static/chunks/10y0n-hd4wvaq.js","async":true}]],["$","$L3",null,{"children":["$","$4",null,{"name":"Next.MetadataOutlet","children":"$@5"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"abNFZiwwLOvkSc6heMR23"}
+5:null

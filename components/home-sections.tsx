@@ -17,7 +17,7 @@ const solutions = [
   { title: "Oświetlenie", icon: LampCeiling, summary: "Sterowanie sceniczne." },
   { title: "Rolety", icon: Blinds, summary: "Sterowanie indywidualne i zbiorcze." },
   { title: "Komfort", icon: ThermometerSun, summary: "Ogrzewanie, chłodzenie i wentylacja." },
-  { title: "Bezpieczeństwo", icon: ShieldCheck, summary: "Kontrola dostępu i system alarmowy." },
+  { title: "Bezpieczeństwo", icon: ShieldCheck, summary: "Kontrola dostępu, monitoring i system alarmowy." },
   { title: "Dźwięk i multimedia", icon: AudioLines, summary: "Muzyka w wielu pokojach i nastrój na wieczór." },
   { title: "Automatyzacje w tle", icon: Workflow, summary: "Dom sam dba o Twój komfort." }
 ];

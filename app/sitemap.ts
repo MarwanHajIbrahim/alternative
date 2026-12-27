@@ -13,6 +13,11 @@ export default function sitemap(): MetadataRoute.Sitemap {
       priority: 1
     },
     {
+      url: new URL("kino-domowe/", siteUrl).href,
+      changeFrequency: "monthly",
+      priority: 0.8
+    },
+    {
       url: new URL("wycena/", siteUrl).href,
       lastModified: new Date("2026-08-22"),
       changeFrequency: "monthly",
