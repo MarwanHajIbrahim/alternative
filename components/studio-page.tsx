@@ -7,7 +7,7 @@ import "../app/studio.css";
 
 const homeHref = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/`;
 const navItems = [
-  ["Rozwiązania", "#rozwiazania"], ["Proces", "#proces"], ["Technologie", "#technologie"],
+  ["KNX", "knx/"], ["Rozwiązania", "#rozwiazania"], ["Proces", "#proces"], ["Technologie", "#technologie"],
   ["Kino Domowe", "kino-domowe/"], ["Serwis", "serwis/"],
   ["Dla Architektów", "dla-architektow/"], ["Wycena", "wycena/"]
 ];

@@ -24,7 +24,7 @@ export default function Page() {
             <p className="studio-kicker"><span/>Dla architektów</p>
             <h1>Twoja wizja wnętrza. <em>Automatyka w tle.</em></h1>
             <p>To Ty decydujesz, jak dom ma wyglądać i jaki nastrój ma w nim panować. Wspólnie czytamy rzuty i dobieramy sterowanie tak, by światło, osłony i temperatura wspierały Twój zamysł od progu po ostatni pokój.</p>
-            <a className="studio-text-link" href="#szkolenie">Poznaj zakres szkolenia <ArrowDownRight size={17}/></a>
+            <a className="studio-text-link" href="#szkolenie">Poznaj szkolenie <ArrowDownRight size={17}/></a>
           </div>
           <img className="ed-photo" src={images + "/architekci-wnetrze.webp"} srcSet={`${images}/architekci-wnetrze-720.webp 720w, ${images}/architekci-wnetrze.webp 1440w`} sizes="(max-width: 760px) 90vw, 52vw" width={1440} height={960} fetchPriority="high" alt="Wieczorne światło podkreśla kamienną ścianę i półki salonu. Przy wejściu widać jeden mosiężny przycisk scen." />
         </section>
@@ -48,11 +48,7 @@ export default function Page() {
               <p>Spotkanie jest niezobowiązujące. Możemy pracować na rzucie Twojego projektu i omówić decyzje, które warto podjąć przed przekazaniem rysunków elektrykowi.</p>
               <a className="studio-primary" href={meetingHref}>Zapytaj o spotkanie <ArrowUpRight size={17}/></a>
             </div>
-            <dl className="ed-agenda">
-              <div><dt>Automatyka i okablowanie</dt><dd>Prześledzimy drogę od naciśnięcia przycisku do reakcji oprawy. Na planie zaznaczymy punkty sterowania, trasy przewodów i miejsce na urządzenia ukryte w zabudowie.</dd></div>
-              <div><dt>Cyfrowe sterowanie DALI</dt><dd>Pokażemy, jak sterować oprawami osobno lub w grupach i przypisać im jasność w scenie do pracy, kolacji czy wieczornego odpoczynku.</dd></div>
-              <div><dt>Oświetlenie 24 V DC</dt><dd>Omówimy układy, w których wszystkie oprawy są zasilane napięciem stałym 24 V. Wspólnie zaplanujemy miejsce na zasilacze, dostęp serwisowy i przebieg przewodów do opraw.</dd></div>
-            </dl>
+            <img className="ed-photo" loading="lazy" src={images + "/architekci-spotkanie.webp"} srcSet={`${images}/architekci-spotkanie-720.webp 720w, ${images}/architekci-spotkanie.webp 1440w`} sizes="(max-width: 760px) 90vw, 52vw" width={1440} height={960} alt="Architekt i integrator omawiają na rzucie i makiecie rozkład światła w salonie." />
           </div>
         </section>
         <section className="studio-width ed-closing ed-band">
