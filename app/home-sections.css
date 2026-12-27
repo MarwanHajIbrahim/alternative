@@ -46,9 +46,18 @@
 .ls-scene-console { background-size:cover; background-position:center; }
 @media(max-width:700px){.ls-scenes-layout,.ls-contact-layout{grid-template-columns:minmax(0,1fr)}.ls-intro,.ls-scene-console{min-width:0}} @media(max-width:400px){.ls-scene-buttons{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.ls-scene-buttons button{padding:9px 2px;justify-content:center;gap:3px;font-size:11px}.ls-scene-readings dt{gap:3px;font-size:10px}}
 .ls-solutions { border-top: 0; }
-.ls-systems { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
-.ls-systems ul { display: flex; flex-wrap: wrap; gap: 12px 32px; border-block: 1px solid var(--fine); padding: 18px 0; list-style: none; }
-.ls-systems li { font-size: clamp(18px, 2vw, 26px); font-weight: 600; letter-spacing: -.04em; }
+.tech-heading, .tech-controls { display: flex; align-items: center; }
+.tech-heading { justify-content: space-between; flex-wrap: wrap; gap: 18px; margin-bottom: 24px; }
+.tech-controls { gap: 6px; }
+.tech-controls button { display: grid; place-items: center; width: 44px; height: 44px; border: 1px solid #afa593; border-radius: 50%; color: var(--ink); }
+.tech-controls button:hover { background: #e9e1d4; }
+.tech-controls svg { width: 17px; height: 17px; }
+.tech-track { position: relative; display: grid; grid-auto-flow: column; grid-auto-columns: calc((100% - 36px) / 4); gap: 12px; overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: thin; scrollbar-color: #b7a995 transparent; padding-bottom: 8px; list-style: none; }
+.tech-track li { display: grid; place-items: center; min-height: 96px; padding: 14px; scroll-snap-align: start; border: 1px solid var(--fine); border-radius: 12px; background: #faf7f0; text-align: center; font-size: clamp(18px, 2vw, 29px); font-weight: 600; letter-spacing: -.035em; }
+@media (max-width: 760px) {
+  .tech-track { grid-auto-columns: calc((100% - 12px) / 2); }
+  .tech-track li { min-height: 78px; }
+}
 @media (max-width: 520px) {
   .ls-solutions-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
   .ls-solution { display: grid; grid-template-columns: 35px minmax(0,1fr); column-gap: 13px; align-items: center; }

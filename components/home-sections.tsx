@@ -5,6 +5,7 @@ import {
   ArrowRight, ArrowUp, ArrowUpRight, AudioLines, Blinds, LampCeiling,
   Mail, Phone, ShieldCheck, ThermometerSun, Workflow
 } from "lucide-react";
+import Technologies from "./technologies";
 import { SiteLogo } from "@/components/site-logo";
 import "../app/home-sections.css";
 
@@ -22,9 +23,12 @@ const solutions = [
 ];
 
 const steps = [
-  { title: "Poznajemy Twój dom", detail: "Rozmawiamy o planie wnętrz i rytmie dnia. Zaczynamy od miejsc, w których automatyka naprawdę ułatwi Ci życie." },
-  { title: "Projektujemy system", detail: "Ustalamy sceny, rozmieszczenie przycisków i zakres instalacji. Dobieramy rozwiązania do architektury i budżetu." },
-  { title: "Uruchamiamy i dostrajamy", detail: "Integrujemy urządzenia, testujemy sceny i wspólnie dopasowujemy ustawienia, gdy zaczynasz korzystać z domu." }
+  { title: "Poznajemy Twój dom", detail: "Oglądamy plany wnętrz i rozmawiamy o tym, jak spędzacie dzień. Ustalamy, w których pomieszczeniach automatyka przyda się najbardziej." },
+  { title: "Omawiamy funkcjonalności", detail: "Wspólnie wybieramy, co ma dziać się samo, a czym chcesz sterować. Ustalamy sceny i sposób obsługi każdego pomieszczenia." },
+  { title: "Projektujemy", detail: "Przygotowujemy dla elektryka plan okablowania. Wskazujemy rodzaje i trasy przewodów oraz miejsca podłączenia przycisków, czujników i urządzeń." },
+  { title: "Instalujemy", detail: "Montujemy urządzenia, łączymy je w jeden system i testujemy uzgodnione sceny. Pokazujemy Ci, jak korzystać z nich na co dzień." },
+  { title: "Dostrajamy", detail: "Po dwóch miesiącach od zamieszkania wracamy do ustawień. Dopasowujemy sceny, harmonogramy i temperatury do potrzeb, które pojawiły się w codziennym użytkowaniu domu." },
+  { title: "Serwisujemy", detail: "Przez dwa lata gwarancji na usługę raz w roku wykonujemy przegląd systemu. Oba przeglądy są wliczone w cenę usługi." }
 ];
 
 export function Solutions() {
@@ -55,7 +59,7 @@ function Process() {
       <div className="ls-container">
         <p className="ls-kicker">Proces</p>
         <div className="ls-section-head">
-          <h2>Od rozmowy <em>do uruchomienia.</em></h2>
+          <h2>Od pierwszej rozmowy <em>po serwis.</em></h2>
           <a className="ls-inline-link" href={estimatePath}>Otwórz kreator wyceny <ArrowUpRight size={16} aria-hidden="true" /></a>
         </div>
         <ol className="ls-steps">
@@ -125,12 +129,7 @@ export default function HomeSections() {
   return (
     <div className="ls-editorial">
       <Process />
-      <section id="systemy" className="ls-section" aria-labelledby="systems-title">
-        <div className="ls-container ls-systems">
-          <h2 id="systems-title">Systemy, które <em>integrujemy.</em></h2>
-          <ul aria-label="Systemy automatyki"><li>KNX</li><li>Loxone</li><li>Control4</li></ul>
-        </div>
-      </section>
+      <Technologies />
       <section id="kontakt" className="ls-section ls-contact">
         <div className="ls-container ls-contact-layout">
           <div className="ls-intro">

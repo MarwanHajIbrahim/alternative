@@ -11,7 +11,7 @@ import "../app/studio.css";
 const estimateHref = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/wycena/`;
 const navItems = [
   ["Rozwiązania", "#rozwiazania"], ["Proces", "#proces"],
-  ["Systemy", "#systemy"], ["Wycena", estimateHref]
+  ["Technologie", "#technologie"], ["Wycena", estimateHref]
 ];
 
 export default function HomePage() {
