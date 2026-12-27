@@ -6,7 +6,7 @@ import { siteUrl } from "./site-url";
 export const metadata: Metadata = {
   metadataBase: new URL(siteUrl),
   title: {
-    default: "Living Smart | Dom w dobrym świetle",
+    default: "Living Smart | Rozwiązania dla inteligentnego domu",
     template: "%s | Living Smart"
   },
   description:
@@ -24,14 +24,14 @@ export const metadata: Metadata = {
     "Living Smart"
   ],
   openGraph: {
-    title: "Living Smart | Dom w dobrym świetle",
+    title: "Living Smart | Rozwiązania dla inteligentnego domu",
     description:
       "Nowoczesne systemy Smart Home dla domów, apartamentów i biur.",
     url: siteUrl,
     siteName: "Living Smart",
     images: [
       {
-        url: new URL("images/salon.webp", siteUrl),
+        url: new URL("images/salon-scenes.webp", siteUrl),
         width: 1536,
         height: 1024,
         alt: "Luksusowe inteligentne wnętrze z automatyką Living Smart"

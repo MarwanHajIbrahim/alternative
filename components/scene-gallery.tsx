@@ -33,9 +33,9 @@ function Row({id,tag,title,children,visual}:{id:string;tag:string;title:string;c
 }
 export default function SceneGallery(){
  return <div className="scene-gallery" id="sceny">
- <Row id="klawiatura" tag="Gira 4.95 · sterowanie scenami" title="Cztery klawisze, cztery nastroje." visual={<Keypad/>}>Wybierz grawer na brązowej klawiaturze. O zachodzie żyrandol przygasa, a ciepłe światło przejmują gzyms i lampa przy fotelu.</Row>
- <Row id="dobranoc" tag="Apple HomePod · sterowanie głosem" title="Dom słyszy dobranoc." visual={<NightSuite/>}>Włącz mikrofon i powiedz „Siri, Goodnight!”. W sypialni i salonie gasną lampy, telewizor i klimatyzacja przechodzą w stan wyłączenia, a przy łóżku zaczyna grać spokojna muzyka.</Row>
- <Row id="termostat" tag="Ogrzewanie podłogowe · regulator PI" title="Ciepło w swoim tempie." visual={<HeatCycle/>}>Zmień nastawę termostatu. Regulator bierze pod uwagę różnicę temperatur i jej utrzymywanie się w czasie. Na osi zobaczysz, przez jaką część dziesięciominutowego cyklu zawór otrzymuje sygnał grzania. Posadzka oddaje ciepło z opóźnieniem.</Row>
+ <Row id="klawiatura" tag="· sterowanie scenami" title="Cztery klawisze, cztery nastroje." visual={<Keypad/>}>Wybierz grawer na brązowej klawiaturze. O zachodzie żyrandol przygasa, a ciepłe światło przejmują gzyms i lampa przy fotelu.</Row>
+ <Row id="termostat" tag="Sterowanie ogrzewaniem" title="Ciepło w swoim tempie." visual={<HeatCycle/>}>Zmień nastawę termostatu. Regulator bierze pod uwagę różnicę temperatur i jej utrzymywanie się w czasie. Na osi zobaczysz, przez jaką część dziesięciominutowego cyklu zawór otrzymuje sygnał grzania. Posadzka oddaje ciepło z opóźnieniem.</Row>
+ <Row id="dobranoc" tag="Sterowanie głosem" title="Dom słyszy dobranoc." visual={<NightSuite/>}>Włącz mikrofon i powiedz „Siri, Goodnight!”. W sypialni i salonie gasną lampy, telewizor i klimatyzacja przechodzą w stan wyłączenia, a przy łóżku zaczyna grać spokojna muzyka.</Row>
  <Row id="kino" tag="Kino domowe · Dolby Atmos" title="W samym środku dźwięku." visual={<CinemaRoom/>}>Odkryj salę dla sześciu osób. Wybierz element modelu lub przejdź do rzutu z góry i sprawdź, jak dziewięć kanałów wokół widza, cztery subwoofery i sześć kanałów nad głową otaczają główny fotel.</Row>
  </div>
 }

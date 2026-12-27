@@ -1,10 +1,10 @@
 .ls-section { padding-block: clamp(52px, 5.3vw, 88px); border-top: 1px solid var(--fine); }
-.ls-editorial h2 { font-size: clamp(37px,3.8vw,64px); letter-spacing: -.061em; line-height: 1.06; }
+.ls-editorial :is(h1,h2) { font-size: clamp(37px,3.8vw,64px); letter-spacing: -.061em; line-height: 1.06; }
 .ls-editorial p { text-wrap: pretty; }
 .ls-solutions, .ls-process { background: #faf7f0; }
 .ls-section-head { display:flex; align-items:flex-end; justify-content:space-between; gap:40px; margin:15px 0 29px; }
 .ls-section-head > p, .ls-intro > p:not(.ls-kicker), .ls-steps p { max-width:32ch; color:#5b6055; line-height:1.65; font-size:15px; }
-.ls-solutions-grid { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:15px; align-items:start; }
+.ls-solutions-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:15px; align-items:start; }
 .ls-solution { border:1px solid var(--fine); border-radius:12px; background:#f4efe6; transition:background .22s,border .22s; }
 .ls-solution:hover, .ls-solution[open] { background:#eee7db; border-color:#baa78e; }
 .ls-solution summary { display:flex; flex-direction:column; cursor:pointer; padding:24px; position:relative; list-style:none; }
@@ -50,3 +50,14 @@
 
 .ls-scene-console { background-size:cover; background-position:center; }
 @media(max-width:700px){.ls-scenes-layout,.ls-contact-layout{grid-template-columns:minmax(0,1fr)}.ls-intro,.ls-scene-console{min-width:0}} @media(max-width:400px){.ls-scene-buttons{display:grid;width:100%;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px}.ls-scene-buttons button{padding:9px 2px;justify-content:center;gap:3px;font-size:11px}.ls-scene-readings dt{gap:3px;font-size:10px}}
+.ls-solutions { border-top: 0; }
+.ls-systems { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 24px; }
+.ls-systems ul { display: flex; flex-wrap: wrap; gap: 12px 32px; border-block: 1px solid var(--fine); padding: 18px 0; list-style: none; }
+.ls-systems li { font-size: clamp(18px, 2vw, 26px); font-weight: 600; letter-spacing: -.04em; }
+@media (max-width: 520px) {
+  .ls-solutions-grid { grid-template-columns: minmax(0,1fr); gap: 8px; }
+  .ls-solution summary { display: grid; grid-template-columns: 35px minmax(0,1fr) 16px; column-gap: 13px; align-items: center; }
+  .ls-solution-icon { grid-row: 1 / 3; margin: 0; }
+  .ls-solution-caption { grid-column: 2; margin-top: 2px; }
+  .ls-solution-plus { position: static; grid-column: 3; grid-row: 1 / 3; }
+}

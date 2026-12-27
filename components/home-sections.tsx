@@ -2,8 +2,8 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import {
-  ArrowRight, ArrowUp, ArrowUpRight, AudioLines, Blinds, House, LampCeiling, Lightbulb,
-  Mail, MoonStar, Phone, Plus, ShieldCheck, Sunrise, Thermometer, ThermometerSun
+  ArrowRight, ArrowUp, ArrowUpRight, AudioLines, Blinds, LampCeiling,
+  Mail, Phone, Plus, ShieldCheck, ThermometerSun, Workflow
 } from "lucide-react";
 import { SiteLogo } from "@/components/site-logo";
 import "../app/home-sections.css";
@@ -13,16 +13,12 @@ const contactEndpoint = `${projectPath}/api/contact.php`;
 const estimatePath = `${projectPath}/wycena/`;
 
 const solutions = [
-  { title: "Oświetlenie", icon: LampCeiling, summary: "Jedna przestrzeń, wiele nastrojów.", detail: "Połącz lampy, taśmy LED i światło punktowe. Jednym przyciskiem ustaw jasność dobraną do kolacji, czytania lub odpoczynku." },
-  { title: "Klimat i rolety", icon: ThermometerSun, summary: "Komfort od pierwszych promieni słońca.", detail: "Zsynchronizuj rolety z ogrzewaniem i wentylacją. Ustal osobną temperaturę dla sypialni i salonu oraz osłoń wnętrze w upalny dzień." },
-  { title: "Bezpieczeństwo", icon: ShieldCheck, summary: "Spokój w domu i poza nim.", detail: "Sprawdź stan okien, alarmu i bramy. Scena wyjścia może uzbroić ochronę po zamknięciu domu oraz zgasić pozostawione światła." },
-  { title: "Dźwięk i multimedia", icon: AudioLines, summary: "Twoja muzyka podąża za Tobą.", detail: "Wybieraj muzykę dla każdego pomieszczenia lub połącz kilka stref. Na seans przygotuj jednym przyciskiem dźwięk, ekran i oświetlenie." }
-];
-
-const scenes = [
-  { key: "morning", name: "Poranek", icon: Sunrise, title: "Łagodna pobudka", text: "Rolety stopniowo wpuszczają słońce, a światło przy łóżku rozjaśnia się wraz z nim.", light: "35%", blinds: "Otwarte", climate: "22°C" },
-  { key: "evening", name: "Wieczór", icon: MoonStar, title: "Czas na odpoczynek", text: "Rolety zasłaniają okna. Główne lampy przygasają, pozostawiając ciepłe światło przy sofie.", light: "20%", blinds: "Zamknięte", climate: "21°C" },
-  { key: "away", name: "Wyjście", icon: House, title: "Dom w trybie oszczędnym", text: "Światła gasną, temperatura spada, a rolety ustawiają się w pozycji zaplanowanej na Twoją nieobecność.", light: "0%", blinds: "Opuszczone", climate: "18°C" }
+  { title: "Oświetlenie", icon: LampCeiling, summary: "Sterowanie sceniczne.", detail: "Jednym przyciskiem przygaś żyrandol i rozświetl lampę przy fotelu. Zapisz osobne ustawienia do czytania, kolacji i wieczornego odpoczynku." },
+  { title: "Rolety", icon: Blinds, summary: "Sterowanie indywidualne i zbiorcze.", detail: "Opuść roletę w jednym oknie, osłoń nasłonecznioną stronę salonu lub zamknij wszystkie rolety przy wyjściu." },
+  { title: "Komfort", icon: ThermometerSun, summary: "Ogrzewanie, chłodzenie i wentylacja.", detail: "Ustaw temperaturę osobno w salonie i sypialni. Ogrzewanie i chłodzenie współpracują, a wentylacja dba o wymianę powietrza." },
+  { title: "Bezpieczeństwo", icon: ShieldCheck, summary: "Kontrola dostępu i system alarmowy.", detail: "Zdecyduj, kto może otworzyć drzwi lub bramę. Przy wyjściu sprawdź stan okien i uzbrój alarm." },
+  { title: "Dźwięk i multimedia", icon: AudioLines, summary: "Muzyka w wielu pokojach i nastrój na wieczór.", detail: "Multiroom pozwala słuchać tego samego utworu w kuchni i salonie. Scena kinowa jednym gestem przygotowuje ekran, oświetlenie i dźwięk." },
+  { title: "Automatyzacje w tle", icon: Workflow, summary: "Dom sam dba o Twój komfort.", detail: "Kiedy słońce nagrzewa salon, rolety same się opuszczają. Po zmroku czujnik ruchu włącza delikatne światło na drodze do łazienki." }
 ];
 
 const steps = [
@@ -31,14 +27,14 @@ const steps = [
   { title: "Uruchamiamy i dostrajamy", detail: "Integrujemy urządzenia, testujemy sceny i wspólnie dopasowujemy ustawienia, gdy zaczynasz korzystać z domu." }
 ];
 
-function Solutions() {
+export function Solutions() {
   return (
-    <section id="rozwiazania" className="ls-section ls-solutions">
+    <section id="rozwiazania" className="ls-editorial ls-section ls-solutions" aria-labelledby="solutions-title">
       <div className="ls-container">
-        <p className="ls-kicker">Rozwiązania</p>
+        <p className="ls-kicker">Automatyka domowa</p>
         <div className="ls-section-head">
-          <h2>Komfort ma <em>wiele wymiarów.</em></h2>
-          <p>Światło, temperatura, bezpieczeństwo i dźwięk pod wspólną kontrolą.</p>
+          <h1 id="solutions-title">Rozwiązania <em>dla Twojego domu.</em></h1>
+          <p>Wybierz obszar i sprawdź, jak możesz sterować swoim domem.</p>
         </div>
         <div className="ls-solutions-grid">
           {solutions.map(({ title, icon: Icon, summary, detail }) => (
@@ -58,46 +54,11 @@ function Solutions() {
   );
 }
 
-function HomeScenes() {
-  const [selected, setSelected] = useState(0);
-  const scene = scenes[selected];
-
-  return (
-    <section id="przyklady-scen" className="ls-section ls-scenes">
-      <div className="ls-container ls-scenes-layout">
-        <div className="ls-intro">
-          <p className="ls-kicker">Sceny domowe</p>
-          <h2>Dom ma <em>swój rytm.</em></h2>
-          <p>Scena łączy kilka ustawień w jeden gest. Zobacz, jak ten sam dom może zachowywać się o różnych porach dnia.</p>
-        </div>
-        <div className={`ls-scene-console ls-scene-${scene.key}`} style={{backgroundImage: `linear-gradient(90deg, rgba(28,33,24,.94), rgba(38,39,28,.76) 62%, rgba(35,32,22,.45)), url("${projectPath}/images/scenes.webp")`}}>
-          <div className="ls-scene-buttons" role="group" aria-label="Wybierz przykładową scenę">
-            {scenes.map(({ name, key, icon: Icon }, index) => (
-              <button type="button" key={key} aria-pressed={selected === index} onClick={() => setSelected(index)}>
-                <Icon size={16} strokeWidth={1.6} aria-hidden="true" />{name}
-              </button>
-            ))}
-          </div>
-          <div className="ls-scene-content" aria-live="polite" aria-atomic="true">
-            <h3>{scene.title}</h3>
-            <p>{scene.text}</p>
-            <dl className="ls-scene-readings">
-              <div><dt><Lightbulb size={15} aria-hidden="true" />Światło</dt><dd>{scene.light}</dd></div>
-              <div><dt><Blinds size={15} aria-hidden="true" />Rolety</dt><dd>{scene.blinds}</dd></div>
-              <div><dt><Thermometer size={15} aria-hidden="true" />Temperatura</dt><dd>{scene.climate}</dd></div>
-            </dl>
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
-
 function Process() {
   return (
     <section id="proces" className="ls-section ls-process">
       <div className="ls-container">
-        <p className="ls-kicker">Współpraca</p>
+        <p className="ls-kicker">Proces</p>
         <div className="ls-section-head">
           <h2>Od rozmowy <em>do uruchomienia.</em></h2>
           <a className="ls-inline-link" href={estimatePath}>Otwórz kreator wyceny <ArrowUpRight size={16} aria-hidden="true" /></a>
@@ -168,9 +129,13 @@ function ContactForm() {
 export default function HomeSections() {
   return (
     <div className="ls-editorial">
-      <Solutions />
-      <HomeScenes />
       <Process />
+      <section id="systemy" className="ls-section" aria-labelledby="systems-title">
+        <div className="ls-container ls-systems">
+          <h2 id="systems-title">Systemy, które <em>integrujemy.</em></h2>
+          <ul aria-label="Systemy automatyki"><li>KNX</li><li>Loxone</li><li>Control4</li></ul>
+        </div>
+      </section>
       <section id="kontakt" className="ls-section ls-contact">
         <div className="ls-container ls-contact-layout">
           <div className="ls-intro">

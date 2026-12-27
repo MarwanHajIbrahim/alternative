@@ -24,9 +24,9 @@ body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 .hero-copy { min-width: 0; padding-block: 10px; }
 .studio-kicker, .ls-kicker { display: flex; align-items: center; gap: 12px; color: var(--bronze); font-size: 10px; letter-spacing: .19em; text-transform: uppercase; font-weight: 700; }
 .studio-kicker span, .ls-kicker::before { content: ""; height: 1px; width: 31px; background: currentColor; }
-.hero-copy h1, .ls-editorial h2, .ls-scene-content h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
+.hero-copy h1, .ls-editorial :is(h1,h2), .ls-scene-content h3 { font-family: Georgia, "Times New Roman", serif; font-weight: 400; }
 .hero-copy h1 { font-size: clamp(58px, 6.35vw, 100px); letter-spacing: -.071em; line-height: .99; margin: 24px 0 23px; }
-.hero-copy h1 em, .ls-editorial h2 em { color: var(--bronze); font-weight: 400; }
+.hero-copy h1 em, .ls-editorial :is(h1,h2) em { color: var(--bronze); font-weight: 400; }
 .hero-lead { max-width: 390px; font-size: clamp(15px,1.12vw,18px); line-height: 1.65; color: #565a50; }
 .hero-actions { gap: 22px; margin-top: 29px; flex-wrap: wrap; }
 .studio-primary, .ls-form-action button { display: inline-flex; align-items: center; justify-content: center; gap: 18px; border-radius: 100px; padding: 14px 21px; background: var(--ink); color: #fffaf0; font-size: 14px; font-weight: 600; transition: background .2s, transform .2s; }
@@ -74,4 +74,4 @@ body { font-family: "Segoe UI", "Helvetica Neue", Arial, sans-serif; }
 .hero-copy { container-type:inline-size; }
 .hero-copy h1 { font-size:clamp(39px,15cqw,98px); }
 @media(max-width:760px){.hero-actions{gap:14px}.studio-primary{gap:10px;padding:13px 15px}.studio-text-link{font-size:13px}.studio-nav nav.is-open .nav-mobile-contact{display:block}.hero-copy h1{font-size:clamp(40px,15.2cqw,83px)}}
-@media(max-width:378px){.studio-consult{display:none}.studio-nav .studio-menu{display:grid}.hero-actions{column-gap:10px}.hero-actions .studio-primary{font-size:13px}}
+@media(max-width:378px){.studio-nav{gap:4px;padding-inline:10px}.studio-nav>a>span{font-size:18px}.studio-nav>a>svg{width:26px}.studio-nav>a{gap:4px}.studio-consult{padding-inline:7px}.studio-nav .studio-menu{display:grid}.hero-actions{column-gap:10px}.hero-actions .studio-primary{font-size:13px}}
