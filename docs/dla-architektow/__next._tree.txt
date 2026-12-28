@@ -1,5 +1,6 @@
 :HL["/alternative/_next/static/chunks/07keusdv0b1mx.css","style"]
 :HL["/alternative/_next/static/chunks/0m8~7t9180dv5.css","style"]
+:HL["/alternative/_next/static/chunks/10yeotkh-q5ny.css","style"]
 :HL["/alternative/_next/static/chunks/0yps265petrga.css","style"]
 :HL["/alternative/images/architekci-wnetrze.webp","image",{"imageSrcSet":"/alternative/images/architekci-wnetrze-720.webp 720w, /alternative/images/architekci-wnetrze.webp 1440w","imageSizes":"(max-width: 760px) 90vw, 52vw","fetchPriority":"high"}]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"dla-architektow","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"zh9cn263OtJhGBcm6LgXI"}
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"dla-architektow","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"BVH6vSscjg25I1a6jODBP"}

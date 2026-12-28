@@ -1,13 +1,14 @@
 import type { Metadata } from "next";
 import { ArrowDownRight, ArrowUpRight } from "lucide-react";
 import StudioPage from "@/components/studio-page";
+import ContactForm from "@/components/contact-form";
+import "../home-sections.css";
 import { siteUrl } from "../site-url";
 import "../editorial-pages.css";
 
 const url = new URL("dla-architektow/", siteUrl).href;
 const description = "Współpraca z architektami przy projektowaniu automatyki, osprzętu i oświetlenia. Indywidualne szkolenia w Warszawie i okolicach.";
 const images = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images`;
-const meetingHref = "mailto:info@living-smart.pl?subject=" + encodeURIComponent("Indywidualne szkolenie dla architekta");
 
 export const metadata: Metadata = {
   title: "Dla architektów", description, alternates: { canonical: url },
@@ -17,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function Page() {
   return (
-    <StudioPage current="dla-architektow/">
+    <StudioPage current="dla-architektow/" contactHref="#kontakt">
       <div className="ed-page">
         <section className="studio-width ed-split ed-band ed-arch-hero">
           <div className="ed-copy">
@@ -46,7 +47,7 @@ export default function Page() {
               <p className="studio-kicker"><span/>Warszawa i okolice</p>
               <h2>Indywidualne szkolenie <em>dla architekta.</em></h2>
               <p>Spotkanie jest niezobowiązujące. Możemy pracować na rzucie Twojego projektu i omówić decyzje, które warto podjąć przed przekazaniem rysunków elektrykowi.</p>
-              <a className="studio-primary" href={meetingHref}>Zapytaj o spotkanie <ArrowUpRight size={17}/></a>
+              <a className="studio-primary" href="#kontakt">Zapytaj o spotkanie <ArrowUpRight size={17}/></a>
             </div>
             <img className="ed-photo" loading="lazy" src={images + "/architekci-spotkanie.webp"} srcSet={`${images}/architekci-spotkanie-720.webp 720w, ${images}/architekci-spotkanie.webp 1440w`} sizes="(max-width: 760px) 90vw, 52vw" width={1440} height={960} alt="Architekt i integrator omawiają na rzucie i makiecie rozkład światła w salonie." />
           </div>
@@ -54,6 +55,17 @@ export default function Page() {
         <section className="studio-width ed-closing ed-band">
           <h2>To samo wnętrze, <em>inny wieczór.</em></h2>
           <p>Przy kolacji światło skupia się na stole. Po niej jeden gest przygasza lampę i wydobywa fakturę ściany za sofą. Domownicy inaczej odbierają tę samą przestrzeń, choć żaden mebel nie zmienił miejsca. A na ścianie zamiast szeregu tradycyjnych włączników wystarcza jeden przycisk scen.</p>
+        </section>
+        <section id="kontakt" className="ed-tint">
+          <div className="studio-width ed-split ed-band">
+            <div className="ed-copy">
+              <p className="studio-kicker"><span/>Kontakt dla architektów</p>
+              <h2>Porozmawiajmy <em>o Twoim projekcie.</em></h2>
+              <p>Opisz wnętrze, nad którym pracujesz, lub zaproponuj termin indywidualnego szkolenia w Warszawie i okolicach.</p>
+              <a className="studio-text-link" href="mailto:info@living-smart.pl">info@living-smart.pl <ArrowUpRight size={16}/></a>
+            </div>
+            <ContactForm architect />
+          </div>
         </section>
       </div>
     </StudioPage>

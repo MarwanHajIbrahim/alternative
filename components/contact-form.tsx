@@ -5,7 +5,7 @@ import { ArrowRight } from "lucide-react";
 
 const contactEndpoint = `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/api/contact.php`;
 
-export default function ContactForm({ service = false }: { service?: boolean }) {
+export default function ContactForm({ service = false, architect = false }: { service?: boolean; architect?: boolean }) {
   const [emailMode, setEmailMode] = useState(false);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "draft" | "error">("idle");
 
@@ -13,20 +13,22 @@ export default function ContactForm({ service = false }: { service?: boolean }) 
     setEmailMode(window.location.hostname.endsWith(".github.io"));
   }, []);
 
+  const topic = architect ? "Kontakt dla architektów" : service ? "Zgłoszenie serwisowe" : "Zapytanie o automatykę";
+
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
 
     if (emailMode) {
-      const subject = `${service ? "Zgłoszenie serwisowe" : "Zapytanie o automatykę"} — ${data.get("projectType")}`;
+      const subject = `${topic} — ${data.get("projectType")}`;
       const body = `${data.get("message")}\n\n${data.get("name")}\nTelefon: ${data.get("phone")}\nE-mail: ${data.get("email")}`;
       window.location.assign(`mailto:info@living-smart.pl?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`);
       setStatus("draft");
       return;
     }
 
-    if (service) data.set("message", `Zgłoszenie serwisowe\n\n${data.get("message")}`);
+    if (service || architect) data.set("message", `${topic}\n\n${data.get("message")}`);
     setStatus("sending");
     try {
       const response = await fetch(contactEndpoint, { method: "POST", body: data });
@@ -47,9 +49,9 @@ export default function ContactForm({ service = false }: { service?: boolean }) 
       </div>
       <div className="ls-form-pair">
         <label>Adres e-mail<input name="email" type="email" required autoComplete="email" /></label>
-        <label>Typ inwestycji<select name="projectType" defaultValue="Dom"><option>Dom</option><option>Mieszkanie</option><option>Apartament</option><option>Biuro</option><option>Modernizacja instalacji</option></select></label>
+        {architect ? <label>Temat kontaktu<select name="projectType" defaultValue="Współpraca przy projekcie"><option>Współpraca przy projekcie</option><option>Indywidualne szkolenie</option><option>Inne pytanie</option></select></label> : <label>Typ inwestycji<select name="projectType" defaultValue="Dom"><option>Dom</option><option>Mieszkanie</option><option>Apartament</option><option>Biuro</option><option>Modernizacja instalacji</option></select></label>}
       </div>
-      <label>{service ? "W czym możemy pomóc?" : "Co planujesz?"}<textarea name="message" rows={3} required /></label>
+      <label>{architect ? "O czym chcesz porozmawiać?" : service ? "W czym możemy pomóc?" : "Co planujesz?"}<textarea name="message" rows={3} required /></label>
       <div className="ls-form-action">
         <button type="submit" disabled={status === "sending"}>{emailMode ? "Otwórz w poczcie" : status === "sending" ? "Wysyłanie…" : "Wyślij wiadomość"}<ArrowRight size={18} aria-hidden="true" /></button>
         {emailMode && <span>Wyślesz zapytanie ze swojej skrzynki.</span>}
