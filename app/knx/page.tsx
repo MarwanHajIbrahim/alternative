@@ -23,7 +23,6 @@ export default function Page() {
             <p className="studio-kicker"><span/>KNX w domu</p>
             <h1>Instalacja <em>na lata.</em></h1>
             <p>KNX to otwarty standard automatyki budynkowej. Jego historia sięga 1990 roku, kiedy producenci osprzętu elektrycznego zaczęli wspólnie rozwijać europejską magistralę instalacyjną EIB. Dziś KNX należy do najlepiej ugruntowanych standardów na rynku i skupia ponad 500 producentów.</p>
-            <a className="studio-text-link" href="https://www.knx.org/news/knxis35-knx-history-and-evolution">Historia standardu KNX <ArrowUpRight size={15}/></a>
           </div>
           <dl className="knx-principles">
             <div><Network aria-hidden="true"/><dt>Urządzenia działają samodzielnie</dt><dd>KNX jest zdecentralizowany. Przycisk wysyła polecenie bezpośrednio do modułu oświetlenia. Przy sprawnym zasilaniu i magistrali zapalisz światło także wtedy, gdy serwer wizualizacji jest wyłączony.</dd></div>
@@ -62,7 +61,7 @@ export default function Page() {
             <p>Najpierw pytamy, co chcesz mieć pod ręką. Dla jednej rodziny to rolety, temperatura i energia. Dla innej – muzyka, kino i scena wyjścia. Do tych potrzeb dobieramy wizualizację, sterownik i sposób połączenia z KNX.</p>
           </div>
           <div className="knx-panels">
-            <article><figure><img loading="lazy" src={base+"/images/knx-panel-salon.webp"} width="900" height="600" alt="Jasny panel Home Assistant z zakładkami pomieszczeń, jasnością lamp, sterowaniem TV, klimatem i czujnikiem zalania."/><figcaption>Koncepcja panelu Living Smart</figcaption></figure>
+            <article><figure><img loading="lazy" src={base+"/images/knx-panel-scienny.webp"} width="1200" height="800" alt="Panel dotykowy na beżowej ścianie. Ekran Home Assistant pokazuje oświetlenie salonu, temperaturę i telewizor."/><figcaption>Home Assistant na panelu ściennym · wizualizacja</figcaption></figure>
               <h3>Home Assistant</h3><p>Home Assistant bywa kojarzony z projektami „zrób to sam”. My wdrażamy go również zawodowo. Dzięki otwartemu kodowi i integracjom rozwijanym przez społeczność możemy połączyć urządzenia, które w innych instalacjach wymagają osobnych aplikacji. Przez lokalny interfejs KNX/IP łączymy instalację z panelem zaprojektowanym dla Twojej rodziny. Dobieramy integracje, testujemy aktualizacje i planujemy kopie zapasowe.</p><a href="https://www.home-assistant.io/integrations/knx/">Integracja z KNX <ArrowUpRight size={15}/></a></article>
             <article><figure><img loading="lazy" src={base+"/images/knx-control4.webp"} width="772" height="529" alt="Ekran Control4 X4 na tablecie z widokiem pokoju, multimediami, oświetleniem i klimatem."/><figcaption>Control4 X4 · materiał producenta</figcaption></figure>
               <h3>Control4</h3><p>Gdy dom ma rozbudowane kino lub nagłośnienie w kilku pokojach, wygodnie mieć multimedia i sterowanie pomieszczeniem na jednym ekranie. Dobieramy połączenie z KNX do urządzeń i scen przewidzianych w projekcie.</p><a href="https://www.control4.com/get-control4-appx">Zobacz aplikację Control4 <ArrowUpRight size={15}/></a></article>
