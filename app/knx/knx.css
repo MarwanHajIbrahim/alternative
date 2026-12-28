@@ -16,7 +16,6 @@
 .knx-panels img.knx-device-family { object-fit:contain; background:#e0e4db; }
 .knx-panels figcaption { margin-top:6px; font-size:12px; color:#5f665a; }
 .knx-panels h3 { margin-top:15px; }
-.knx-panels a { display:inline-flex; align-items:center; gap:5px; padding-block: 12px; text-decoration:underline; text-underline-offset:3px; font-size:14px; }
 @media(max-width:760px) {
   .knx-panels,.knx-topologies { grid-template-columns: 1fr; gap: 26px; }
   .knx-topologies figure { display: grid; grid-template-columns: minmax(100px,.8fr) minmax(0,1.3fr); gap: 14px; align-items: center; }

@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { ArrowUpRight, BatteryCharging, Clapperboard, Layers, Network, Wrench } from "lucide-react";
+import { BatteryCharging, Clapperboard, Layers, Network, Wrench } from "lucide-react";
 import StudioPage from "@/components/studio-page";
 import KnxTopologies from "./topologies";
 import { siteUrl } from "../site-url";
@@ -62,11 +62,11 @@ export default function Page() {
           </div>
           <div className="knx-panels">
             <article><figure><img loading="lazy" src={base+"/images/knx-panel-scienny.webp"} width="1200" height="800" alt="Panel dotykowy na beżowej ścianie. Ekran Home Assistant pokazuje oświetlenie salonu, temperaturę i telewizor."/><figcaption>Home Assistant na panelu ściennym · wizualizacja</figcaption></figure>
-              <h3>Home Assistant</h3><p>Home Assistant bywa kojarzony z projektami „zrób to sam”. My wdrażamy go również zawodowo. Dzięki otwartemu kodowi i integracjom rozwijanym przez społeczność możemy połączyć urządzenia, które w innych instalacjach wymagają osobnych aplikacji. Przez lokalny interfejs KNX/IP łączymy instalację z panelem zaprojektowanym dla Twojej rodziny. Dobieramy integracje, testujemy aktualizacje i planujemy kopie zapasowe.</p><a href="https://www.home-assistant.io/integrations/knx/">Integracja z KNX <ArrowUpRight size={15}/></a></article>
+              <h3>Home Assistant</h3><p>Home Assistant bywa kojarzony z projektami „zrób to sam”. My wdrażamy go również zawodowo. Dzięki otwartemu kodowi i integracjom rozwijanym przez społeczność możemy połączyć urządzenia, które w innych instalacjach wymagają osobnych aplikacji. Przez lokalny interfejs KNX/IP łączymy instalację z panelem zaprojektowanym dla Twojej rodziny. Dobieramy integracje, testujemy aktualizacje i planujemy kopie zapasowe.</p></article>
             <article><figure><img loading="lazy" src={base+"/images/knx-control4.webp"} width="772" height="529" alt="Ekran Control4 X4 na tablecie z widokiem pokoju, multimediami, oświetleniem i klimatem."/><figcaption>Control4 X4 · materiał producenta</figcaption></figure>
-              <h3>Control4</h3><p>Gdy dom ma rozbudowane kino lub nagłośnienie w kilku pokojach, wygodnie mieć multimedia i sterowanie pomieszczeniem na jednym ekranie. Dobieramy połączenie z KNX do urządzeń i scen przewidzianych w projekcie.</p><a href="https://www.control4.com/get-control4-appx">Zobacz aplikację Control4 <ArrowUpRight size={15}/></a></article>
+              <h3>Control4</h3><p>Gdy dom ma rozbudowane kino lub nagłośnienie w kilku pokojach, wygodnie mieć multimedia i sterowanie pomieszczeniem na jednym ekranie. Dobieramy połączenie z KNX do urządzeń i scen przewidzianych w projekcie.</p></article>
             <article><figure><img className="knx-device-family" loading="lazy" src={base+"/images/knx-loxone.webp"} width="728" height="820" alt="Aplikacja Loxone z ulubionymi funkcjami domu na kilku typach ekranów."/><figcaption>Aplikacja Loxone · materiał producenta</figcaption></figure>
-              <h3>Loxone</h3><p>Miniserver może przejąć rozbudowaną logikę domu, a aplikacja grupuje funkcje według pomieszczeń. Moduł KNX Extension pozwala powiązać zdarzenia z magistrali z regułami Loxone, na przykład uzależnić osłony od słońca i temperatury w salonie.</p><a href="https://www.loxone.com/plpl/produkty/apps/">Zobacz aplikację Loxone <ArrowUpRight size={15}/></a></article>
+              <h3>Loxone</h3><p>Miniserver może przejąć rozbudowaną logikę domu, a aplikacja grupuje funkcje według pomieszczeń. Moduł KNX Extension pozwala powiązać zdarzenia z magistrali z regułami Loxone, na przykład uzależnić osłony od słońca i temperatury w salonie.</p></article>
           </div>
         </section>
       </div>
