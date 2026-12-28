@@ -11,7 +11,7 @@ export const metadata: Metadata = {
   },
   description:
     "Projektujemy i wdrażamy systemy Smart Home, automatykę budynkową, KNX, Loxone, Control4, monitoring, alarmy, rolety, audio multiroom i zarządzanie energią.",
-  icons: { icon: new URL("images/bulb.svg", siteUrl).href },
+  icons: { icon: { url: `${process.env.NEXT_PUBLIC_BASE_PATH ?? ""}/images/favicon-cztery-sceny.svg`, type: "image/svg+xml", sizes: "any" } },
   keywords: [
     "smart home",
     "automatyka budynkowa",

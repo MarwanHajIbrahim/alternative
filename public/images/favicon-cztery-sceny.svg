@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
+  <style>
+    .keys { fill: #30382e; }
+    .active { fill: #8d5d3c; }
+    @media (prefers-color-scheme: dark) {
+      .keys { fill: #f3eee5; }
+      .active { fill: #dda97d; }
+    }
+  </style>
+  <path class="active" d="M0 8a8 8 0 0 1 8-8h7v15H0Z"/>
+  <path class="keys" d="M17 0h7a8 8 0 0 1 8 8v7H17ZM0 17h15v15H8a8 8 0 0 1-8-8Zm17 0h15v7a8 8 0 0 1-8 8h-7Z"/>
+</svg>

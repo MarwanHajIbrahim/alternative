@@ -1,13 +1,13 @@
 1:"$Sreact.fragment"
-2:I[28517,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/184r0gdjxuyfc.js"],"default"]
-3:I[44545,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/184r0gdjxuyfc.js"],"default"]
-4:I[55523,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/184r0gdjxuyfc.js"],"Solutions"]
-5:I[75003,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/184r0gdjxuyfc.js"],"default"]
-6:I[55523,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/184r0gdjxuyfc.js"],"default"]
+2:I[28517,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/0~cpa713kn-e-.js"],"default"]
+3:I[44545,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/0~cpa713kn-e-.js"],"default"]
+4:I[55523,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/0~cpa713kn-e-.js"],"Solutions"]
+5:I[75003,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/0~cpa713kn-e-.js"],"default"]
+6:I[55523,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js","/alternative/_next/static/chunks/0~cpa713kn-e-.js"],"default"]
 7:I[97367,["/alternative/_next/static/chunks/0dbhjjzl8qfwv.js"],"OutletBoundary"]
 8:"$Sreact.suspense"
 :HL["/alternative/_next/static/chunks/0vwq27~7kt0xx.css","style"]
 :HL["/alternative/_next/static/chunks/10yeotkh-q5ny.css","style"]
-:HL["/alternative/_next/static/chunks/0m8~7t9180dv5.css","style"]
-0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"children":[["$","h1",null,{"className":"home-headline","children":["Dom, w którym odpoczywasz ",["$","em",null,{"children":"po swojemu."}]]}],["$","$L3",null,{}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}]]}],[["$","link","0",{"rel":"stylesheet","href":"/alternative/_next/static/chunks/0vwq27~7kt0xx.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/alternative/_next/static/chunks/10yeotkh-q5ny.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/alternative/_next/static/chunks/0m8~7t9180dv5.css","precedence":"next"}],["$","script","script-0",{"src":"/alternative/_next/static/chunks/184r0gdjxuyfc.js","async":true}]],["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"EjwZU3X69bicPaMy0Dlxj"}
+:HL["/alternative/_next/static/chunks/17uwa4.2e7170.css","style"]
+0:{"rsc":["$","$1","c",{"children":[["$","$L2",null,{"children":[["$","h1",null,{"className":"home-headline","children":["Dom, w którym odpoczywasz ",["$","em",null,{"children":"po swojemu."}]]}],["$","$L3",null,{}],["$","$L4",null,{}],["$","$L5",null,{}],["$","$L6",null,{}]]}],[["$","link","0",{"rel":"stylesheet","href":"/alternative/_next/static/chunks/0vwq27~7kt0xx.css","precedence":"next"}],["$","link","1",{"rel":"stylesheet","href":"/alternative/_next/static/chunks/10yeotkh-q5ny.css","precedence":"next"}],["$","link","2",{"rel":"stylesheet","href":"/alternative/_next/static/chunks/17uwa4.2e7170.css","precedence":"next"}],["$","script","script-0",{"src":"/alternative/_next/static/chunks/0~cpa713kn-e-.js","async":true}]],["$","$L7",null,{"children":["$","$8",null,{"name":"Next.MetadataOutlet","children":"$@9"}]}]]}],"isPartial":false,"staleTime":300,"varyParams":null,"buildId":"C3cOuCBac4JNiWpE8Jxhp"}
 9:null

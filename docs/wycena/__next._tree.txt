@@ -1,3 +1,4 @@
-:HL["/alternative/_next/static/chunks/07keusdv0b1mx.css","style"]
+:HL["/alternative/_next/static/chunks/0z290d1sqe1v8.css","style"]
 :HL["/alternative/_next/static/chunks/0oo.yweepwdpw.css","style"]
-0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"wycena","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"EjwZU3X69bicPaMy0Dlxj"}
+:HL["/alternative/images/living-smart-cztery-sceny.svg","image"]
+0:{"tree":{"name":"","param":null,"prefetchHints":16,"slots":{"children":{"name":"wycena","param":null,"prefetchHints":0,"slots":{"children":{"name":"__PAGE__","param":null,"prefetchHints":0,"slots":null}}}}},"staleTime":300,"buildId":"C3cOuCBac4JNiWpE8Jxhp"}
